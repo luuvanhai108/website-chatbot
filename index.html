@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Website Chatbot</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="chatbot">
+      <header class="chatbot__header">
+        <div class="chatbot__header-left">
+          <div class="chatbot__avatar" aria-hidden="true">D</div>
+          <div>
+            <div class="chatbot__title">ChatBot</div>
+            <div class="chatbot__subtitle">Demo with a fixed response</div>
+          </div>
+        </div>
+        <div class="chatbot__header-right">
+          <button class="chatbot__action" type="button" aria-label="New chat">New chat</button>
+        </div>
+      </header>
+
+      <section id="messages" class="chatbot__messages" aria-live="polite" aria-label="Chat messages"></section>
+
+      <form id="composer" class="chatbot__composer" autocomplete="off">
+        <label for="message-input" class="visually-hidden">Your message</label>
+        <textarea
+          id="message-input"
+          class="composer__input"
+          placeholder="Type a message..."
+          rows="1"
+          enterkeyhint="send"
+          aria-label="Type a message"
+        ></textarea>
+        <button id="send-button" class="composer__send" type="submit" aria-label="Send message">Send</button>
+      </form>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
+
+

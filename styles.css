@@ -1,0 +1,213 @@
+:root {
+  /* Dialogflow-inspired Material palette */
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #1a73e8; /* Google blue */
+  --accent-600: #1765cc;
+  --bot: #eef2ff; /* soft indigo */
+  --user: #e3f2fd; /* soft blue */
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chatbot {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  gap: 14px;
+}
+
+.chatbot__header {
+  background: var(--panel);
+  border: 1px solid rgba(17,24,39,0.08);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chatbot__header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chatbot__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(26, 115, 232, 0.35);
+}
+
+.chatbot__header-right .chatbot__action {
+  background: transparent;
+  border: 1px solid rgba(17,24,39,0.12);
+  color: var(--accent);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.chatbot__header-right .chatbot__action:hover {
+  background: rgba(26, 115, 232, 0.06);
+}
+
+.chatbot__title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.chatbot__subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.chatbot__messages {
+  background: var(--panel);
+  border: 1px solid rgba(17,24,39,0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.message__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  color: #374151;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.message__bubble {
+  max-width: 76%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  line-height: 1.45;
+  background: #f3f4f6;
+  border: 1px solid rgba(17,24,39,0.08);
+}
+
+.message--user {
+  justify-content: flex-end;
+}
+
+.message--user .message__bubble {
+  background: var(--user);
+  border-color: rgba(26,115,232,0.25);
+}
+
+.message--user .message__avatar { display: none; }
+
+.message--bot .message__bubble {
+  background: var(--bot);
+  border-color: rgba(99,102,241,0.25);
+}
+
+.chatbot__composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+  background: var(--panel);
+  border: 1px solid rgba(17,24,39,0.08);
+  border-radius: var(--radius);
+  padding: 10px;
+  box-shadow: var(--shadow);
+}
+
+.composer__input {
+  width: 100%;
+  resize: none;
+  background: #f9fafb;
+  color: var(--text);
+  border: 1px solid rgba(17,24,39,0.12);
+  border-radius: 10px;
+  padding: 10px 12px;
+  line-height: 1.4;
+  font-size: 16px;
+  outline: none;
+}
+
+.composer__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+
+.composer__send {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(26,115,232,0.35);
+}
+
+.composer__send:hover {
+  background: var(--accent-600);
+}
+
+@media (max-width: 520px) {
+  .message__bubble { max-width: 86%; }
+}
+
+
